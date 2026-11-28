@@ -85,6 +85,20 @@ lazy の `config` 実行が "loop or previous error" で失敗する。**
 master でも同じ結果になるので、**この症状を自分の変更のせいだと誤認しないこと**
 （2026-07 の selene 対応で stash して比較確認済み）。
 
+## 「このキーバインドなんだっけ」と聞かれたとき
+
+**設定ファイルを読んで答えない。** 実行時に登録されているものから引く。
+遅延ロード・プラグイン同士の上書き・無効化があるので、spec の記述と実際の登録は食い違う
+（`docs/plans/leader-keymap-redesign.md` の作業中に3回外した）。
+
+1. headless で `nvim_get_keymap` を全モード分取り、`desc` と `lhs` で探す。
+   lazy.nvim の `keys` spec は読み込み前でもスタブとして出る
+2. 1 に無ければ、付録B の残りの経路を見る — バッファローカル（LSP / gitsigns の
+   `on_attach`、`FileType` autocmd）、which-key への直接登録、文字列連結の prefix、
+   `enabled = false` のプラグイン。**手順と再実行するスクリプトは設計書の §4 と付録B にある。ここに写さない**
+3. 答えるときは、キー・モード・**バッファローカルかどうか**を添える。
+   バッファローカルなら「どのファイルを開いているときに効くか」も書く
+
 ## ステアリングの設定
 - `.kiro/steering/` 全体をプロジェクトメモリとして読み込む
 - 既定のファイル: `product.md`、`tech.md`、`structure.md`
